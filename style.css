@@ -1,0 +1,219 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    accent-color: #38a169;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    background: #f0fdf4;
+    color: #1a202c;
+    line-height: 1.8;
+    padding: 1.5rem;
+}
+
+.container {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 2rem 2rem 1.8rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 30px rgba(56, 161, 105, 0.08);
+}
+
+header {
+    max-width: 820px;
+    margin: 0 auto 1.8rem;
+    text-align: center;
+}
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: #38a169;
+}
+
+section {
+    margin-bottom: 2.2rem;
+}
+h2 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 1.4rem;
+    color: #2d3748;
+    border-bottom: 2px solid #48bb78;
+    padding-bottom: 0.6rem;
+}
+
+.form-group {
+    margin-bottom: 1.4rem;
+}
+label {
+    display: block;
+    font-weight: 500;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    color: #2d3748;
+}
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 0.75rem;
+    font-size: 1.2rem;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+input:focus {
+    outline: none;
+    border-color: #38a169;
+    box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.3);
+}
+.radio-group {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 0.2rem;
+}
+.radio-group label {
+    font-weight: 400;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+}
+.error-msg {
+    color: #e53e3e;
+    font-size: 1rem;
+    display: block;
+    margin-top: 0.2rem;
+    min-height: 1.4rem;
+}
+
+.btn-submit {
+    background: #38a169;
+    color: #ffffff;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s, transform 0.1s;
+}
+.btn-submit:hover {
+    background: #276749;
+}
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+.result-card {
+    background: #f8fafc;
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    margin-top: 1.2rem;
+    border: 1px solid #e2e8f0;
+}
+.result-card.hidden {
+    display: none;
+}
+.result-badge {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 1rem;
+    margin-bottom: 1.25rem;
+}
+.bmi-value {
+    font-size: 3.8rem;
+    font-weight: 700;
+    display: block;
+}
+.bmi-category {
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+.result-details p {
+    margin: 0.4rem 0;
+    font-size: 1.2rem;
+}
+.result-message {
+    background: #f0fff4;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    margin: 1.2rem 0;
+    font-weight: 500;
+    font-size: 1.2rem;
+    border: 1px solid #9ae6b4;
+    color: #22543d;
+}
+.btn-reset {
+    background: transparent;
+    border: 2px solid #38a169;
+    color: #38a169;
+    padding: 0.6rem 1.8rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-reset:hover {
+    background: #f0fff4;
+    color: #276749;
+}
+
+.history-list {
+    margin-top: 0.4rem;
+}
+.history-item {
+    background: #f7fafc;
+    padding: 0.85rem 1.25rem;
+    border-radius: 0.75rem;
+    margin-bottom: 0.6rem;
+    border-left: 4px solid #38a169;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 1.1rem;
+}
+.history-item .h-name { font-weight: 600; color: #2d3748; }
+.history-item .h-bmi { font-weight: 500; color: #38a169; }
+.empty-history {
+    color: #718096;
+    text-align: center;
+    padding: 1.2rem 0;
+    font-size: 1.15rem;
+}
+
+footer {
+    max-width: 820px;
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: 1rem;
+    color: #2f855a;
+    border-top: 1px solid #c6f6d5;
+    padding-top: 1.2rem;
+}
+
+@media (max-width: 600px) {
+    body { padding: 0.75rem; font-size: 17px; }
+    .container { padding: 1.5rem 1rem; }
+    header h1 { font-size: 2rem; }
+    h2 { font-size: 1.6rem; }
+    .radio-group { gap: 1.25rem; }
+    .result-badge .bmi-value { font-size: 2.8rem; }
+    .result-badge .bmi-category { font-size: 1.2rem; }
+    .history-item { flex-direction: column; gap: 0.3rem; font-size: 1rem; }
+    .btn-submit { font-size: 1.15rem; padding: 0.8rem 1.5rem; }
+    input[type="text"], input[type="number"] { font-size: 1rem; padding: 0.7rem 0.9rem; }
+    label { font-size: 1rem; }
+    .result-details p { font-size: 1rem; }
+    .result-message { font-size: 1rem; }
+}

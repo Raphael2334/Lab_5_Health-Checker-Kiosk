@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health Self-Check Kiosk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Health Self-Check Kiosk</h1>
+    </header>
+
+    <main>
+
+        <section id="formSection">
+            <div class="container">
+                <h2>Enter Your Details</h2>
+                <form id="bmiForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="First and last name" required />
+                        <span class="error-msg" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" min="1" max="120" required />
+                        <span class="error-msg" id="ageError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sex</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="sex" value="Male" required /> Male</label>
+                            <label><input type="radio" name="sex" value="Female" required /> Female</label>
+                        </div>
+                        <span class="error-msg" id="sexError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" min="1" step="0.1" required />
+                        <span class="error-msg" id="weightError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" min="1" step="0.1" required />
+                        <span class="error-msg" id="heightError"></span>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Check My BMI</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="resultSection" class="result-section">
+            <div class="container">
+                <div id="resultCard" class="result-card hidden">
+                    <div class="result-badge" id="resultBadge">
+                        <span class="bmi-value" id="bmiValue">--</span>
+                        <span class="bmi-category" id="bmiCategory">--</span>
+                    </div>
+                    <div class="result-details">
+                        <p><strong>Name:</strong> <span id="resultName">--</span></p>
+                        <p><strong>Age:</strong> <span id="resultAge">--</span></p>
+                        <p><strong>Sex:</strong> <span id="resultSex">--</span></p>
+                        <p><strong>Weight:</strong> <span id="resultWeight">--</span> kg</p>
+                        <p><strong>Height:</strong> <span id="resultHeight">--</span> cm</p>
+                    </div>
+                    <div class="result-message">
+                        <span id="resultRecommendation">--</span>
+                    </div>
+                    <button class="btn-reset" id="resetBtn">Check Another</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="historySection">
+            <div class="container">
+                <h2>Recent Checks</h2>
+                <div id="historyList" class="history-list">
+                    <p class="empty-history">No submissions yet.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Health Kiosk &bull; Data recorded for staff review.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const form = document.getElementById('bmiForm');
+            const resultCard = document.getElementById('resultCard');
+            const resetBtn = document.getElementById('resetBtn');
+
+            const fields = [
+                { id: 'name', errorId: 'nameError', label: 'Name' },
+                { id: 'age', errorId: 'ageError', label: 'Age' },
+                { id: 'weight', errorId: 'weightError', label: 'Weight' },
+                { id: 'height', errorId: 'heightError', label: 'Height' }
+            ];
+
+            const history = [];
+
+            function clearErrors() {
+                fields.forEach(f => {
+                    document.getElementById(f.errorId).textContent = '';
+                });
+                document.getElementById('sexError').textContent = '';
+            }
+
+            // Loop
+            function validateForm() {
+                let valid = true;
+                clearErrors();
+
+                for (let f of fields) {
+                    const input = document.getElementById(f.id);
+                    const val = input.value.trim();
+                    if (!val || (input.type === 'number' && parseFloat(val) <= 0)) {
+                        document.getElementById(f.errorId).textContent = `Please enter a valid ${f.label}.`;
+                        valid = false;
+                    }
+                }
+
+                const sexSelected = document.querySelector('input[name="sex"]:checked');
+                if (!sexSelected) {
+                    document.getElementById('sexError').textContent = 'Please select your sex.';
+                    valid = false;
+                }
+
+                return valid;
+            }
+
+
+            function computeAndDisplay(data) {
+                const { name, age, sex, weight, heightCm } = data;
+                const heightM = heightCm / 100;
+                const bmi = +(weight / (heightM * heightM)).toFixed(1);
+
+                let category, message, color;
+
+                // Switch Cae
+                switch (true) {
+                    case bmi < 18.5:
+                        category = 'Underweight';
+                        color = '#5DADE2';
+                        message = 'Consider a balanced, calorie-sufficient diet.';
+                        break;
+                    case bmi < 25:
+                        category = 'Normal';
+                        color = '#58D68D';
+                        message = 'Great! Keep up your healthy habits.';
+                        break;
+                    case bmi < 30:
+                        category = 'Overweight';
+                        color = '#F5B041';
+                        message = 'Consider more physical activity and mindful eating.';
+                        break;
+                    default:
+                        category = 'Obese';
+                        color = '#EC7063';
+                        message = 'We recommend consulting a healthcare provider.';
+                }
+
+                document.getElementById('resultName').textContent = name;
+                document.getElementById('resultAge').textContent = age;
+                document.getElementById('resultSex').textContent = sex;
+                document.getElementById('resultWeight').textContent = weight;
+                document.getElementById('resultHeight').textContent = heightCm;
+                document.getElementById('bmiValue').textContent = bmi;
+                document.getElementById('bmiCategory').textContent = category;
+                document.getElementById('resultRecommendation').textContent = message;
+
+                const badge = document.getElementById('resultBadge');
+                badge.style.backgroundColor = color;
+                badge.style.color = '#fff';
+
+                resultCard.classList.remove('hidden');
+
+                history.push({
+                    name,
+                    bmi,
+                    category,
+                    timestamp: new Date().toLocaleString()
+                });
+
+                //loop for history list
+                renderHistory();
+
+                recordSubmission({ name, age, sex, weight, heightCm, bmi, category });
+            }
+
+            // For Each Loop
+            function renderHistory() {
+                const container = document.getElementById('historyList');
+                if (history.length === 0) {
+                    container.innerHTML = '<p class="empty-history">No submissions yet.</p>';
+                    return;
+                }
+                let html = '';
+                history.forEach(entry => {
+                    html += `
+                        <div class="history-item">
+                            <span class="h-name">${entry.name}</span>
+                            <span class="h-bmi">BMI ${entry.bmi} (${entry.category})</span>
+                            <span class="h-time">${entry.timestamp}</span>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+
+            function recordSubmission(data) {
+                const url = 'https://script.google.com/macros/s/AKfycbx7qeu3NAZWaaBIEVGjSa24n_MGRqSLw_spCXDZsOuHyQDjOfIlz6w1Z0XK0u-58xIxAg/exec'; 
+                fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: JSON.stringify(data)
+                }).catch(err => console.warn('Recording failed:', err));
+            }
+
+            // If else
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                if (!validateForm()) {
+                    return;
+                } else {
+
+                    const name = document.getElementById('name').value.trim();
+                    const age = parseInt(document.getElementById('age').value);
+                    const sex = document.querySelector('input[name="sex"]:checked').value;
+                    const weight = parseFloat(document.getElementById('weight').value);
+                    const heightCm = parseFloat(document.getElementById('height').value);
+
+                    computeAndDisplay({ name, age, sex, weight, heightCm });
+                }
+            });
+
+            resetBtn.addEventListener('click', function () {
+                resultCard.classList.add('hidden');
+                form.reset();
+                clearErrors();
+            });
+        });
+    </script>
+</body>
+
+</html>
